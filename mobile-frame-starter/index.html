@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Mobile Frame Starter</title>
+  <meta name="description" content="A starter for mobile prototypes with a responsive phone frame and layout guides.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <div class="app-shell show-blueprint-debug">
+    <button
+      class="blueprint-debug-toggle art-control"
+      type="button"
+      aria-label="Toggle blueprint guides"
+      aria-pressed="true"
+    ></button>
+
+    <div class="blueprint-debug-overlay" aria-hidden="true">
+      <div class="blueprint-guide blueprint-guide-vertical blueprint-guide-left"></div>
+      <div class="blueprint-guide blueprint-guide-vertical blueprint-guide-right"></div>
+      <div class="blueprint-guide blueprint-guide-horizontal blueprint-guide-top-100"></div>
+      <div class="blueprint-guide blueprint-guide-horizontal blueprint-guide-top-150"></div>
+      <div class="blueprint-guide blueprint-guide-horizontal blueprint-guide-bottom-74"></div>
+      <div class="blueprint-guide blueprint-guide-horizontal blueprint-guide-bottom-54"></div>
+
+      <span class="blueprint-label blueprint-label-top-100 blueprint-label-left">100</span>
+      <span class="blueprint-label blueprint-label-top-100 blueprint-label-right">100</span>
+      <span class="blueprint-label blueprint-label-top-150 blueprint-label-left">150</span>
+      <span class="blueprint-label blueprint-label-top-150 blueprint-label-right">150</span>
+      <span class="blueprint-label blueprint-label-mid-30 blueprint-label-left">30</span>
+      <span class="blueprint-label blueprint-label-mid-30 blueprint-label-right">30</span>
+      <span class="blueprint-label blueprint-label-lower-30 blueprint-label-left">30</span>
+      <span class="blueprint-label blueprint-label-lower-30 blueprint-label-right">30</span>
+      <span class="blueprint-label blueprint-label-bottom-74 blueprint-label-left">74</span>
+      <span class="blueprint-label blueprint-label-bottom-74 blueprint-label-right">74</span>
+      <span class="blueprint-label blueprint-label-bottom-54 blueprint-label-left">54</span>
+      <span class="blueprint-label blueprint-label-bottom-54 blueprint-label-right">54</span>
+    </div>
+
+    <div class="spacing-debug-marker" aria-hidden="true"></div>
+
+    <main class="stage" aria-label="Empty app frame">
+      <section class="screen">
+        <div class="status-bar" aria-hidden="true">
+          <div class="dynamic-island"></div>
+        </div>
+
+        <div class="screen-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./src/main.js"></script>
+</body>
+</html>

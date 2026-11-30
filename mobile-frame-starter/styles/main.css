@@ -1,0 +1,407 @@
+:root {
+  --frame-height: 874px;
+  --frame-gutter: min(2rem, 10vh);
+  --frame-gutter: min(2rem, 10dvh);
+  --surface: #333333;
+  --text: #111111;
+  --font-body: "Google Sans Flex", Arial, "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+  background: transparent;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--frame-gutter) 1rem;
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+button svg,
+button img,
+a svg,
+a img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.art-control {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.art-control:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.character-card {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.character-card:focus-visible {
+  border-color: #000000;
+  box-shadow: inset 0 0 0 1px #000000;
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:enabled:not(.blueprint-debug-toggle):is(:hover, :active) {
+    opacity: 0.75;
+    filter: opacity(0.75);
+  }
+
+  .character-card:not(:disabled):hover {
+    border-color: #000000;
+    box-shadow: inset 0 0 0 1px #000000;
+    outline: none;
+    opacity: 0.75;
+  }
+}
+
+.table-action-btn,
+.primary-cta {
+  min-width: 140px;
+}
+
+html.custom-cursor-enabled,
+html.custom-cursor-enabled * {
+  cursor: none !important;
+}
+
+.custom-cursor {
+  width: 44px;
+  height: 44px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  border: 1px solid rgba(50, 50, 50, 0.05);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s ease-out, opacity 0.12s ease-out;
+}
+
+.custom-cursor.visible {
+  opacity: 1;
+}
+
+.custom-cursor.clicking {
+  transform: translate(-50%, -50%) scale(0.85);
+}
+
+.app-shell {
+  width: 402px;
+  height: var(--frame-height);
+  max-width: 100%;
+  max-height: calc(100vh - 2 * var(--frame-gutter));
+  max-height: calc(100dvh - 2 * var(--frame-gutter));
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 62px;
+  outline: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.18);
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app-shell * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app-shell input {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.spacing-debug-marker {
+  width: 20px;
+  height: 150px;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 100;
+  background: #ff0000;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.blueprint-debug-toggle {
+  width: 44px;
+  height: 44px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 120;
+  border: 0;
+  background: transparent;
+}
+
+.blueprint-debug-toggle:focus-visible {
+  border-radius: 8px;
+}
+
+.blueprint-debug-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 110;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-shell.show-blueprint-debug .blueprint-debug-overlay {
+  opacity: 0.25;
+}
+
+.blueprint-guide,
+.blueprint-label {
+  position: absolute;
+  color: #006cff;
+}
+
+.blueprint-guide {
+  background: #006cff;
+}
+
+.blueprint-guide-vertical {
+  width: 1px;
+  top: 0;
+  bottom: 0;
+}
+
+.blueprint-guide-horizontal {
+  height: 1px;
+  left: 0;
+  right: 0;
+}
+
+.blueprint-guide-left {
+  left: 30px;
+}
+
+.blueprint-guide-right {
+  right: 30px;
+}
+
+.blueprint-guide-top-100 {
+  top: 100px;
+}
+
+.blueprint-guide-top-150 {
+  top: 150px;
+}
+
+.blueprint-guide-bottom-74 {
+  bottom: 74px;
+}
+
+.blueprint-guide-bottom-54 {
+  bottom: 54px;
+}
+
+.blueprint-label {
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.blueprint-label-left {
+  left: 34px;
+}
+
+.blueprint-label-right {
+  right: 34px;
+}
+
+.blueprint-label-top-100 {
+  top: 84px;
+}
+
+.blueprint-label-top-150 {
+  top: 154px;
+}
+
+.blueprint-label-mid-30 {
+  top: 121px;
+}
+
+.blueprint-label-lower-30 {
+  bottom: 92px;
+}
+
+.blueprint-label-bottom-74 {
+  bottom: 78px;
+}
+
+.blueprint-label-bottom-54 {
+  bottom: 38px;
+}
+
+.status-bar {
+  width: 100%;
+  height: 60px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  padding-top: 11px;
+  pointer-events: none;
+}
+
+.dynamic-island {
+  width: 126px;
+  height: 37px;
+  border-radius: 100px;
+  background: #000000;
+}
+
+.stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.screen {
+  width: min(402px, 100%);
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.screen-content {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@supports (zoom: 1) {
+  .app-shell {
+    max-height: none;
+    zoom: var(--frame-zoom, 1);
+  }
+}
+
+@supports (zoom: calc(100dvh / 874px)) {
+  .app-shell {
+    zoom: min(1, calc((100dvh - 2 * var(--frame-gutter)) / var(--frame-height)));
+  }
+}
+
+@media (max-width: 440px) {
+  html {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  html,
+  body {
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 0;
+    background: #ffffff;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  .app-shell {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 100%;
+    max-height: 100vh;
+    max-height: 100dvh;
+    zoom: 1;
+    border-radius: 0;
+    outline: 0;
+    box-shadow: none;
+  }
+
+  .status-bar {
+    display: none;
+  }
+
+  .spacing-debug-marker {
+    height: 100px;
+  }
+
+  .blueprint-guide-top-150,
+  .blueprint-label-top-150 {
+    display: none;
+  }
+
+  .stage,
+  .screen,
+  .screen-content {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .screen {
+    width: 100%;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
